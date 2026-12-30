@@ -8,12 +8,12 @@ A Windows desktop application built with Python and Tkinter for managing day-to-
 
 CRMS Desktop is built in two separate editions:
 
-### Employee Edition (Public Release)
+### Employee Edition *(Public Release)*
 - **Operational Interface:** Staff and administrator workflows connected to the **Shared Production** workspace via the HTTPS Flask REST API (`/api/v1`).
 - **Build-Time Isolation:** Local MySQL database administration and private backup/restore modules (`private_db`, `private_backup`, `backup_module`, `mysql.connector`) are excluded at PyInstaller build time (`IS_EMPLOYEE_BUILD = True`).
 - **No Bundled Secrets:** Contains no embedded database credentials, API tokens, or private keys.
 
-### Owner Edition (Private — Not Publicly Distributed)
+### Owner Edition *(Private — Not Publicly Distributed)*
 - Includes everything in the Employee Edition plus an **Owner-Only Private Database** workspace (local MySQL) and encrypted backup/restore tooling.
 - **Not included** in this public repository or any public GitHub Release.
 
@@ -39,10 +39,10 @@ CRMS Desktop is built in two separate editions:
 
 ```text
 Employee Edition EXE (Windows / Tkinter)
-   |
+   │
    └── HTTPS (Bearer JWT + Rotating Refresh Token)
-          |
-          v
+          │
+          ▼
    Flask REST API (/api/v1) ──> Supabase PostgreSQL (Shared Production Data)
 ```
 
@@ -58,7 +58,7 @@ Employee Edition EXE (Windows / Tkinter)
 
 1. **Download:** Go to [Releases](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase/releases) and download **`Car Rental Management Employee.exe`**.
 2. **Run the Executable:** Double-click `Car Rental Management Employee.exe`.
-   - **Microsoft Defender SmartScreen:** Windows may display a Microsoft Defender SmartScreen warning when running an unfamiliar executable. Verify the downloaded file's SHA-256 checksum against the release information before deciding whether to run it.
+   - *Microsoft Defender SmartScreen:* Windows may display a Microsoft Defender SmartScreen warning when running an unfamiliar executable. Verify the downloaded file's SHA-256 checksum against the release information before deciding whether to run it.
 3. **Select Workspace & Sign In:**
    - The Employee Edition connects to the **Shared Production** workspace via the HTTPS API (it does not include the Owner-Only **Private Database** MySQL workspace).
    - An authorized account with access to the desktop application's Shared Production workspace is required. Account availability and permissions are managed separately. Active internet connectivity is also required.
@@ -67,8 +67,7 @@ Employee Edition EXE (Windows / Tkinter)
 
 ## Screenshots
 
-*No application screenshots are currently included in this repository.*
-
+*No application screenshots are currently included in this repository.*  
 Recommended screenshots for future additions (using non-sensitive sample data only):
 - Login & Workspace Selection screen
 - Main Operational Dashboard
