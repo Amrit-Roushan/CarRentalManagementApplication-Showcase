@@ -1,83 +1,173 @@
-# Car Rental Management System (CRMS) — Desktop Application
+# 🚗 Car Rental Management System — Desktop Application
 
-A Windows desktop application built with Python and Tkinter for managing day-to-day car rental operations, vehicle fleets, customer accounts, rentals, billing, records, and reporting. Designed for rental staff and administrators, the desktop client connects securely over HTTPS to the CRMS Flask REST API.
+<div align="center">
 
----
+**A Windows desktop demonstration of car-rental operations, fleet management, customer records, rentals, billing, and administration.**
 
-## Editions
+[![Employee Edition](https://img.shields.io/badge/Release-Employee%20Edition-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase/releases/tag/desktop-v1.0.0)
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![GUI](https://img.shields.io/badge/Interface-Tkinter-0f766e?style=for-the-badge)](https://docs.python.org/3/library/tkinter.html)
+[![Backend API](https://img.shields.io/badge/Backend-Flask%20REST%20API-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 
-CRMS Desktop is built in two separate editions:
-
-### Employee Edition *(Public Release)*
-- **Operational Interface:** Staff and administrator workflows connected to the **Shared Production** workspace via the HTTPS Flask REST API (`/api/v1`).
-- **Build-Time Isolation:** Local MySQL database administration and private backup/restore modules (`private_db`, `private_backup`, `backup_module`, `mysql.connector`) are excluded at PyInstaller build time (`IS_EMPLOYEE_BUILD = True`).
-- **No Bundled Secrets:** Contains no embedded database credentials, API tokens, or private keys.
-
-### Owner Edition *(Private — Not Publicly Distributed)*
-- Includes everything in the Employee Edition plus an **Owner-Only Private Database** workspace (local MySQL) and encrypted backup/restore tooling.
-- **Not included** in this public repository or any public GitHub Release.
+</div>
 
 ---
 
-## Verified Features
+## Overview
 
-- **Dashboard:** Role-aware operational overview with live fleet, rental, and revenue metrics.
-- **Car Management:** Browse, add, update, and manage vehicle availability, pricing, and fleet status.
-- **Customer Management:** Manage customer profiles and rental history (with role-scoped access).
-- **Rental Management:** Create rentals, track active bookings, and manage vehicle handovers.
-- **Return Requests:** Review and process vehicle return requests and final charges (Admin).
-- **Billing & Invoices:** Generate bills, record payments, and view invoice details.
-- **Records & Reports:** Track historical rental/payment records and export operational reports.
-- **Employee, Attendance & Payroll:** Manage staff records, attendance tracking, and monthly payroll calculations (Admin).
-- **Inquiries:** Review customer inquiries submitted through the web portal (Admin).
-- **Settings & Workspace Selection:** Configure the Shared Production API URL (`https://carrentalmanagementwebpage.onrender.com/api/v1`) and switch between role-appropriate views.
-- **Shared Production Integration:** Bearer JWT access tokens with rotating refresh tokens stored securely in Windows Credential Manager (with Windows DPAPI fallback).
+The **Car Rental Management System (CRMS) Desktop Application** is a Windows-based software project created to demonstrate common car-rental workflows in a desktop interface.
+
+It brings together vehicle and customer management, rentals, return requests, billing, records, reporting, and administrative operations. The Employee Edition connects to the CRMS Shared Production API over HTTPS.
+
+> **Demo and portfolio project:** This application is provided for demonstration, learning, and project evaluation. It is not presented as a commercial rental service or a guarantee of production availability. Access to shared features requires an authorized account and an available backend.
 
 ---
 
-## High-Level Architecture
+## Public demo
 
-```text
-Employee Edition EXE (Windows / Tkinter)
-   │
-   └── HTTPS (Bearer JWT + Rotating Refresh Token)
-          │
-          ▼
-   Flask REST API (/api/v1) ──> Supabase PostgreSQL (Shared Production Data)
-```
+<div align="center">
 
-- **Desktop Client:** Python Tkinter UI communicating exclusively over HTTPS with the `/api/v1` REST API.
-- **Backend & Storage:** Flask REST API backed by Supabase PostgreSQL for shared production operations.
-- **Owner-Only Private Workspace:** Available only in the separate private Owner Edition for isolated local MySQL management.
+### CRMS Desktop — Employee Edition v1.0.0
+
+**[Download the Windows Employee Edition](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase/releases/download/desktop-v1.0.0/Car.Rental.Management.Employee.exe)**
+
+[View release notes and file verification details](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase/releases/tag/desktop-v1.0.0)
+
+</div>
+
+The public download contains the **Employee Edition only**. The separate Owner Edition is not publicly distributed.
 
 ---
 
-## Installation & Usage (Windows)
+## Features
 
-**Platform:** Windows 64-bit. Compatibility testing is limited to the tested environment.
+### Day-to-day operations
 
-1. **Download:** Go to [Releases](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase/releases) and download **`Car Rental Management Employee.exe`**.
-2. **Run the Executable:** Double-click `Car Rental Management Employee.exe`.
-   - *Microsoft Defender SmartScreen:* Windows may display a Microsoft Defender SmartScreen warning when running an unfamiliar executable. Verify the downloaded file's SHA-256 checksum against the release information before deciding whether to run it.
-3. **Select Workspace & Sign In:**
-   - The Employee Edition connects to the **Shared Production** workspace via the HTTPS API (it does not include the Owner-Only **Private Database** MySQL workspace).
-   - An authorized account with access to the desktop application's Shared Production workspace is required. Account availability and permissions are managed separately. Active internet connectivity is also required.
+- Dashboard with operational fleet and rental information
+- Browse and manage vehicle records
+- Customer profiles and rental history
+- Create and manage rental records
+- Process vehicle return requests
+- Billing, invoices, and payment records
+- Historical records and operational reports
+
+### Administration
+
+- Employee records and assignments
+- Attendance tracking and attendance reports
+- Monthly payroll calculations
+- Customer inquiries
+- Application settings and workspace selection
+
+Feature availability depends on the signed-in account's permissions and the connected backend.
 
 ---
 
 ## Screenshots
 
-*No application screenshots are currently included in this repository.*  
-Recommended screenshots for future additions (using non-sensitive sample data only):
-- Login & Workspace Selection screen
-- Main Operational Dashboard
-- Fleet / Cars Grid view
-- Rentals & Return Requests workflow
-- Billing & Invoice view
+Screenshots are not yet included in this public showcase. The following views are planned for a future update, using non-sensitive demonstration data:
+
+- Login and workspace selection
+- Main operational dashboard
+- Vehicle fleet view
+- Rental and return-request workflow
+- Billing and invoice view
 
 ---
 
-## Project Links
+## Editions
 
-- **Public Desktop Showcase:** https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase
-- **Public Website Showcase:** https://github.com/Amrit-Roushan/CarRentalManagementWebpage-Showcase
+CRMS Desktop has two separately built editions:
+
+| Edition | Description | Distribution |
+|---|---|---|
+| Employee Edition | Desktop operational interface connected to the Shared Production API | Public demo release |
+| Owner Edition | Includes additional owner-only private database and backup/restore capabilities | Private; not distributed here |
+
+The public Employee build excludes the Owner-only private database and backup modules. No Owner Edition executable is included in this repository or its releases.
+
+---
+
+## Technology stack
+
+| Layer | Technologies |
+|---|---|
+| Desktop interface | Python, Tkinter |
+| Backend | Flask REST API |
+| Shared production database | Supabase PostgreSQL |
+| Communication | HTTPS, JSON REST API |
+| Authentication | Bearer JWT and refresh-token workflow |
+| Desktop packaging | PyInstaller |
+| Local Owner workspace | MySQL (Owner Edition only) |
+
+---
+
+## Application architecture
+
+The public Employee Edition communicates with the shared backend through the HTTPS API. It does not connect directly to the production PostgreSQL database.
+
+```text
+Windows Desktop — Employee Edition
+              |
+              | HTTPS / REST API
+              v
+       Flask API (/api/v1)
+              |
+              v
+   Supabase PostgreSQL
+     Shared Production Data
+```
+
+The Owner Edition has a separate private local MySQL workspace. That functionality is not part of the public Employee Edition download.
+
+---
+
+## Installation and usage
+
+1. Open the [Employee Edition v1.0.0 release](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase/releases/tag/desktop-v1.0.0).
+2. Download `Car.Rental.Management.Employee.exe`.
+3. Verify the downloaded file's SHA-256 checksum against the release notes.
+4. Run the executable on a Windows 64-bit environment.
+5. Sign in using an authorized account for the Shared Production workspace.
+
+**Requirements and notes**
+
+- Active internet connectivity is required for Shared Production features.
+- An authorized account with appropriate permissions is required; account availability is managed separately.
+- Windows may display a Microsoft Defender SmartScreen warning for an unfamiliar executable. Verify the checksum and assess the file's source before deciding whether to run it.
+- Compatibility testing is limited to the tested environment.
+
+### Release file verification
+
+| Property | Value |
+|---|---|
+| Release | `desktop-v1.0.0` |
+| File | `Car.Rental.Management.Employee.exe` |
+| Size | 131,817,288 bytes (125.71 MB) |
+| SHA-256 | `A03268F96E7E93851E5A4496DEB8BD50D03507FB7E1F565A8C5FA8A11D594F1F` |
+
+---
+
+## Related project
+
+The CRMS web application is maintained as a separate project with its own showcase and deployment.
+
+- **Web application showcase:** [CarRentalManagementWebpage-Showcase](https://github.com/Amrit-Roushan/CarRentalManagementWebpage-Showcase)
+
+---
+
+## Developer
+
+**Amrit Roushan**
+
+A software project built to explore desktop application development, API integration, database-backed workflows, and role-based application design.
+
+---
+
+<div align="center">
+
+**Explore the demo · Review the release · See the project in action**
+
+[![More Projects](https://img.shields.io/badge/More%20Projects-Amrit--Roushan-181717?style=for-the-badge&logo=github)](https://github.com/Amrit-Roushan)
+
+</div>
