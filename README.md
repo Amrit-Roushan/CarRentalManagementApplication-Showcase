@@ -7,7 +7,7 @@
 [![Employee Edition](https://img.shields.io/badge/Release-Employee%20Edition-2563eb?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Amrit-Roushan/CarRentalManagementApplication-Showcase/releases/tag/desktop-v1.0.0)
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![GUI](https://img.shields.io/badge/Interface-Tkinter-0f766e?style=for-the-badge)](https://docs.python.org/3/library/tkinter.html)
-[![Backend API](https://img.shields.io/badge/Backend-Flask%20REST%20API-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Backend API](https://img.shields.io/badge/Backend-Flask%20REST%20API-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)\n[![Live Web Application](https://img.shields.io/badge/Live%20Web%20Application-Open%20CRMS-16a34a?style=for-the-badge&logo=render&logoColor=white)](https://carrentalmanagementwebpage.onrender.com/)
 
 </div>
 
@@ -152,7 +152,7 @@ The Owner Edition has a separate private local MySQL workspace. That functionali
 
 The CRMS web application is maintained as a separate project with its own showcase and deployment.
 
-- **Web application showcase:** [CarRentalManagementWebpage-Showcase](https://github.com/Amrit-Roushan/CarRentalManagementWebpage-Showcase)
+- **Live web application:** [Open CRMS Website](https://carrentalmanagementwebpage.onrender.com/)\n- **Web application showcase:** [CarRentalManagementWebpage-Showcase](https://github.com/Amrit-Roushan/CarRentalManagementWebpage-Showcase)
 
 ---
 
